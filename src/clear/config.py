@@ -3,10 +3,10 @@ import configparser
 def create_config():
     config = configparser.ConfigParser()
     config['Model'] = {
-        "model" : input("ModelID"),
-        "provider": input("Provider"),
-        "baseURL": input("BaseURL with http://"),
-        "apiKey": input("apiKey")
+        "provider": input("Provider: "),
+        "model" : input("Model: "),
+        "baseURL": input("BaseURL (with http://): "),
+        "apiKey": input("apiKey: ")
     }
 
     with open('config.ini', 'w') as configfile:

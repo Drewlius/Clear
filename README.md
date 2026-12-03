@@ -2,7 +2,7 @@
 
 # Clear 
 
-A minimal agent harness: one chat loop, one OpenAI-compatible provider, one tool.
+A minimal agent harness: one chat loop, one OpenAI-compatible provider, one tool (for now).
 
 ## Setup
 
