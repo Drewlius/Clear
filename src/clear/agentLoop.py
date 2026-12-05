@@ -8,27 +8,28 @@ def run():
     try:
         while True:
             userText = input("User: ")
+            print("")
             if not userText:
                 break
-            chatThread.append({"role": "user", "content": userText + "\n"})
+            chatThread.append({"role": "user", "content": userText})
             reply = chat(chatThread)
             if reply.tool_calls:
-                rounds = 0
-                while reply.tool_calls and rounds < 10:
-                    rounds += 1
+                print(f'Agent is using tools:\n')
+                toolRounds = 0
+                while reply.tool_calls and toolRounds < 20:
+                    toolRounds += 1
                     chatThread.append(toolMessage(reply))
                     for command in reply.tool_calls:
-                        print(f'Command: {command.function.name}, Arguments: {command.function.arguments or "{}"} '+' \n')
+                        print(f'Command: {command.function.name}, Arguments: {command.function.arguments or "null"} '+' \n')
                         output = toolCall(command.function.name, (command.function.arguments or "{}"))
                         chatThread.append({"role": "tool", "tool_call_id": command.id, "content": output})
-                        print(f'Tool Output: {output} '+' \n')
+                        print(f'Tool Round: {toolRounds}, Tool Output: {output} '+' \n')
                     reply = chat(chatThread)
                 if reply.tool_calls:
+                    print(f"stopped at tool round: {toolRounds}" + "\n")
                     chatThread.append(toolMessage(reply))
-                    print(f'Assistant: {reply.tool_calls} '+' \n')
-                    print("stopped at tool count (10)" + "\n")
                     for command in reply.tool_calls:
-                        chatThread.append({"role": "tool", "tool_call_id": command.id, "content": reply.tool_calls})
+                        chatThread.append({"role": "tool", "tool_call_id": command.id, "content": "tool round limit reached"})
                     reply = chat(chatThread)
             chatThread.append({"role": "assistant", "content": (reply.content or "System: The Agent failed to generate a response")})
             print(f'Assistant: {reply.content or "Agent did not respond"} '+' \n')

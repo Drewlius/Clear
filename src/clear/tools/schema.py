@@ -7,9 +7,9 @@ tool_schema = [
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "arguments": {"type": "array", "description": "the text to echo"}
+                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "the text to echo"}
                 },
-                "required": ["arguments"] 
+                "required": ["arguments"]
             }
         }
     },
@@ -21,11 +21,7 @@ tool_schema = [
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "arguments": 
-                    {
-                        "type": "array",
-                        "description": "the /path/to/file to read"
-                    }
+                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "the /path/to/file to read"}
                 },
                 "required": ["arguments"]
             }
@@ -39,14 +35,7 @@ tool_schema = [
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "arguments": {
-                        "type": "array",
-                        "items": {
-                            "type": "string",
-                            "enum": ["-P", "-L"]
-                        },
-                        "description": "-P physical or -L logical"
-                    }
+                    "arguments": {"type": "array", "items": { "type": "string", "enum": ["-P", "-L"]}, "description": "-P physical or -L logical"}
                 }
             }
         }
@@ -59,18 +48,14 @@ tool_schema = [
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "arguments": {
-                        "type": "array",
-                        "items": {
-                            "type": "string",
-                        },
-                        "description": "-1=display one entry per-line, -a=show hidden files, -l=display extended metadata as a table, -r=recursive, path=required to query outside of your $PWD"
-                    }
-                }                
+                    "arguments": {"type": "array", "items": {"type": "string",}, "description": "-1=display one entry per-line, -a=show hidden files, -l=display extended metadata as a table, -r=recursive, path=required to query outside of your $PWD"}}                
             }
         }
-    },
+    }
 ]
 
 def tooling():
-    return tool_schema
+    try:
+        return tool_schema
+    except SyntaxError as e:
+        print(f'Tool Error: {e}, check configured tools.')

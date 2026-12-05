@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Clear agent harness, with restrictive agent permissions."
 readme = "README.md"
 authors = [
-    { name = "Drewlius", email = "drewrichburg97@icloud.com" }
+    { name = "Drewlius", email = "hello@drewdev.link" }
 ]
 requires-python = ">=3.14"
 dependencies = ["openai"]
