@@ -1,8 +1,11 @@
+# <div align=center>Clear</div>
+![Clear Hero Banner](clear-repo-card.png)
+
 [![wakatime](https://wakatime.com/badge/github/Drewlius/Clear.svg)](https://wakatime.com/badge/github/Drewlius/Clear)
+ 
+**<div align=center>A minimal agent harness. 3 hots and a cot. No more no less</div>**
 
-# Clear 
-
-A minimal agent harness: one chat loop, one OpenAI-compatible provider, one tool (for now).
+- A work in progress
 
 ## System Dependencies
 
@@ -32,8 +35,7 @@ uv sync
 uv run python -m clear   # first run asks for model/provider/baseURL/apiKey, writes config.ini, then starts
 ```
 
-Any OpenAI-compatible API endpoint works, for now. more to come.
-`baseURL` must begin with `http(s)://` and end with `/v1`.
+- Any OpenAI-compatible API endpoint works, for now. more to come. `baseURL` must begin with `http(s)://` and end with `/v1`.
 
 ## Layout
 
