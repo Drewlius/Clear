@@ -1,4 +1,4 @@
-# Python-generated files
+# Python generated files
 __pycache__/
 *.py[oc]
 build/
@@ -10,5 +10,7 @@ docs/
 # Virtual environments
 .venv
 
-# Local machine config — created by first run, never committed
+# Local machine config
 config.ini
+.vscode/
+
