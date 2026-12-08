@@ -21,7 +21,7 @@ def run():
                         toolRounds += 1
                         chatThread.append(toolMessage(reply))
                         for command in reply.tool_calls:
-                            print(f'Command: {command.function.name}, Arguments:\n {command.function.arguments["arguments"] or "null"}')
+                            print(f'Command: {command.function.name}, Arguments:\n {command.function.arguments or "null"}')
                             output = toolCall(command.function.name, (command.function.arguments or "{}"))
                             chatThread.append({"role": "tool", "tool_call_id": command.id, "content": output})
                             print(f'Tool Round: {toolRounds}, Tool Output:\n {output}')
@@ -34,7 +34,7 @@ def run():
                         reply = chat(chatThread)
                 chatThread.append({"role": "assistant", "content": (reply.content or "System: The Agent failed to generate a response")})
                 print(f'Assistant: {reply.content or "Agent did not respond"}\n')
-            except AttributeError as e:
-                continue
+            except AttributeError:
+                chatThread.pop()
     except (EOFError, KeyboardInterrupt):
         print("\n\nExiting Clear")
