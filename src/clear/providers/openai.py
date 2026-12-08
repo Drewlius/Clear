@@ -9,16 +9,17 @@ def chat(messages):
         api_key = readConfig('Agent.Orchestrator', 'apiKey'),
         base_url = readConfig("Agent.Orchestrator", 'baseURL')
         )
-    try:
-        completion = client.chat.completions.create(
-            messages = messages,
-            model = readConfig('Agent.Orchestrator', 'model'),
-            tools = tooling()
-        )
-        return completion.choices[0].message
-    
-    except openai.BadRequestError as e:
-        print(f'Bad Request Error: {e}\n')
-        print(f'Choose a different model from the available models:\n {str([{item['model'] for item in getModels(readConfig('Agent.Orchestrator', 'baseURL'))}])}')
-        setConfig("Orchestrator", "model", (input("\nModel: ")))
-    
+    while True:
+        try:
+            completion = client.chat.completions.create(
+                messages = messages,
+                model = readConfig('Agent.Orchestrator', 'model'),
+                tools = tooling()
+            )
+            return completion.choices[0].message
+        
+        except openai.BadRequestError as e:
+            print(f'Bad Request Error: {e}\n')
+            print(f'Choose a different model from the available models:\n {str([{item['model'] for item in getModels(readConfig('Agent.Orchestrator', 'baseURL'))}])}')
+            setConfig("Orchestrator", "model", (input("\nModel: ")))
+        
