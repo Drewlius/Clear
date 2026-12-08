@@ -10,24 +10,18 @@ def createConfig():
         "apiKey": input("apiKey: ")
     }
 
-    with open('config.ini', 'w') as configfile:
+    with open('config.ini', 'x') as configfile:
         config.write(configfile)
 
-def readConfig():
+def setConfig(agent, key, value):
     config.read('config.ini')
-    model = config.get('Agent.Orchestrator', 'model')
-    provider = config.get('Agent.Orchestrator', 'provider')
-    baseURL = config.get('Agent.Orchestrator', 'baseURL')
-    apiKey = config.get('Agent.Orchestrator', 'apiKey')
+    config.set(f'Agent.{agent}', str(key), str(value))
+    config.write(open('config.ini', 'w'))
+        
+def readConfig(section, option):
+    config.read('config.ini')
+    return config.get(section, option)
 
-    configValues = {
-        'model': model,
-        'provider': provider, 
-        'baseURL': baseURL,
-        'apiKey': apiKey
-    }
-
-    return configValues
 
 if __name__ == "__main__":
     createConfig()
