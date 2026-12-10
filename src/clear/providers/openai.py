@@ -20,6 +20,6 @@ def chat(messages):
         
         except openai.BadRequestError as e:
             print(f'Bad Request Error: {e}\n')
-            print(f'Choose a different model from the available models:\n {str([{modelID['model'] for modelID in getModels(readConfig('Agent.Orchestrator', 'baseURL'))}])}')
-            setConfig("Orchestrator", "model", (input("\nModel: ")))
+            print(f'Choose a different model from the available models:\n {[{modelID['model'] for modelID in getModels(readConfig('Agent.Orchestrator', 'baseURL'))}]}')
+            setConfig("Agent.Orchestrator", "model", (input("\nModel: ")))
         
