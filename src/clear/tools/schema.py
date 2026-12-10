@@ -48,7 +48,7 @@ tool_schema = [
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "arguments": {"type": "array", "items": {"type": "string", "enum": ["-1", "-a", "-l", "-r"]}, "description": "flags as complete argv elements plus the file path."}
+                    "arguments": {"type": "array", "items": {"type": "string",}, "description": "optional flags as argv elements and an optional path."}
                 }                
             }
         }
@@ -56,12 +56,12 @@ tool_schema = [
     {
         "type": "function",
         "function": {
-            "name": "mkdir -p",
+            "name": "mkdir",
             "description": "create a new directory, safely",
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "the new directory path to create"}
+                    "arguments": {"type": "array", "items": {"type": "string",}, "description": "the new directory path to create"}
                 },
                 "required": ["arguments"]
             }
@@ -71,11 +71,11 @@ tool_schema = [
         "type": "function",
         "function": {
             "name": "touch",
-            "description": "create a new empty file, safely.",
+            "description": "create a new file of 0 bytes.",
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "the new /path/to/file/to/create"}
+                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "the path to the new file to create"}
                 },
                 "required": ["arguments"]
             }
@@ -102,7 +102,7 @@ tool_schema = [
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "search pattern (regex), and /path/to/file1, /path/to/file2, ..."}
+                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "flags as argv, search pattern (regex), and /path/to/file1, /path/to/file2, ..."}
                 },
                 "required": ["arguments"]
             }
@@ -135,7 +135,7 @@ tool_schema = [
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "the tool to get help text on."}
+                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "the tool to get help text on and if it's documented a flag."}
                 },
                 "required": ["arguments"]
             }
