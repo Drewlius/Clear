@@ -1,8 +1,16 @@
 from pathlib import Path
-from clear.config import createConfig
-from clear.agentLoop import run
 
-if not Path("config.ini").exists():
-    createConfig()
+from clear.utils.config import createConfig
+from clear.utils.agentLoop import run
 
-run()
+
+
+try:
+    createConfig('Agent.Orchestrator')
+    run()
+except (EOFError, KeyboardInterrupt):
+    print('Keyboard Interruption-(ctrl + c): Exiting Clear')
+    exit(1)
+except Exception as e:
+    print(e)
+    exit(1)
