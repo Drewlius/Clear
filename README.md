@@ -12,7 +12,6 @@
 ```text
 uv
 python
-bubblewrap AKA bwrap
 ```
 
 ## Setup
