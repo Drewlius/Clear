@@ -7,7 +7,7 @@ tool_schema = [
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "the text to echo"}
+                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "the text to echo."}
                 },
                 "required": ["arguments"]
             }
@@ -21,7 +21,7 @@ tool_schema = [
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "the /path/to/file to read"}
+                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "the file path to read"}
                 },
                 "required": ["arguments"]
             }
@@ -35,7 +35,7 @@ tool_schema = [
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "arguments": {"type": "array", "items": { "type": "string", "enum": ["-P", "-L"]}, "description": "-P physical or -L logical"}
+                    "arguments": {"type": "array", "items": { "type": "string", "enum": ["-P", "-L"]}, "description": "`-P` physical, `-L` logical"}
                 }
             }
         }
@@ -48,7 +48,96 @@ tool_schema = [
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "arguments": {"type": "array", "items": {"type": "string",}, "description": "-1=display one entry per-line, -a=show hidden files, -l=display extended metadata as a table, -r=recursive, path=required to query outside of your $PWD"}}                
+                    "arguments": {"type": "array", "items": {"type": "string", "enum": ["-1", "-a", "-l", "-r"]}, "description": "flags as complete argv elements plus the file path."}
+                }                
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "mkdir -p",
+            "description": "create a new directory, safely",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "the new directory path to create"}
+                },
+                "required": ["arguments"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "touch",
+            "description": "create a new empty file, safely.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "the new /path/to/file/to/create"}
+                },
+                "required": ["arguments"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "env",
+            "description": "print the environment variables",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "takes no arguments"}
+                },
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "grep",
+            "description": "find patterns in files ONLY, using regex'es",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "search pattern (regex), and /path/to/file1, /path/to/file2, ..."}
+                },
+                "required": ["arguments"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "strings",
+            "description": (
+                "find printable strings in an object file or binary. "
+                "arguments: optionally --bytes=<NUMBER> (e.g. --bytes=8), "
+                "Substitute a real number for <NUMBER>, "
+                "optionally --radix=d or --radix=x, and the target file path."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "flags as complete argv elements plus the file path"}
+                },
+                "required": ["arguments"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "tldr",
+            "description": "Detailed help text for a function.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "the tool to get help text on."}
+                },
+                "required": ["arguments"]
             }
         }
     }
@@ -59,3 +148,4 @@ def tooling():
         return tool_schema
     except SyntaxError as e:
         print(f'Tool Error: {e}, check configured tools.')
+        return([{"type": "function", "function": {"name": "None", "description": "No tools available", "parameters": {"type": "object", "properties": {"arguments": {"type": "array", "items": {"type": "string"}, "description": "No tools available."}}}}}])
