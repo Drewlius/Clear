@@ -33,7 +33,7 @@ systemPrompt = {
 }
 chatThread = [systemPrompt]
 
-def run():
+def run(Agent="Orchestrator"):
     try:
         while True:
             userText = input("\nUser: ")
@@ -44,7 +44,7 @@ def run():
             reply = chat(chatThread)
             try:
                 if reply.tool_calls:
-                    print(f'Agent is using tools:\n')
+                    print(f'{Agent} is using tools:\n')
                     toolRounds = 0
                     while reply.tool_calls and toolRounds < 20:
                         toolRounds += 1
@@ -61,9 +61,9 @@ def run():
                         for command in reply.tool_calls:
                             chatThread.append({"role": "tool", "tool_call_id": command.id, "content": "tool round limit reached"})
                         reply = chat(chatThread)
-                chatThread.append({"role": "assistant", "content": (reply.content or "System: The Agent failed to generate a response")})
-                print(f'Assistant: {reply.content or "Agent did not respond"}\n')
+                chatThread.append({"role": "assistant", "content": (reply.content or " ")})
+                print(f'Assistant: {reply.content or f'System Message: The {Agent} did not respond'}\n')
             except AttributeError:
                 chatThread.pop()
     except (EOFError, KeyboardInterrupt):
-        print("\n\nExiting Clear")
+        return("\n\nExiting Clear")
