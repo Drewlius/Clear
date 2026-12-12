@@ -5,10 +5,12 @@ from pathlib import Path
 from os import environ
 
 SANDBOX = Path(__file__).resolve().parent / "sandbox.sh"
+
 env = {"PATH": environ.get("PATH", ""), "HOME": environ.get("HOME", "")}
+
 FORCED_FLAGS = { 
-    "mkdir": ["-p"],
-}
+    "mkdir": ["-p"]
+    }
 
 def toolCall(command, arguments, AGENT="Orchestrator"):
     try:
@@ -22,4 +24,20 @@ def toolCall(command, arguments, AGENT="Orchestrator"):
         return(f'Error: {command} with arguments {arguments} hit error: {str(e)}.')
 
 def toolMessage(reply):
-    return({"role": "assistant", "content": reply.content, "tool_calls": [{ "id": c.id, "type": "function", "function": { "name": c.function.name, "arguments": c.function.arguments }} for c in reply.tool_calls]})
+    return (
+        {
+            "role": "assistant", 
+            "content": reply.content, 
+            "tool_calls": [
+                { 
+                    "id": c.id, 
+                    "type": "function", 
+                    "function": {
+                        "name": c.function.name,
+                        "arguments": c.function.arguments
+                    }
+                }
+                for c in reply.tool_calls
+            ]
+        }
+    )
