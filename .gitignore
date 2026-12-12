@@ -11,6 +11,5 @@ docs/
 .venv
 
 # Local machine config
-config.ini
 .vscode/
 
