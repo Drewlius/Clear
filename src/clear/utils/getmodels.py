@@ -4,11 +4,11 @@ def getModels(baseURL):
     results = requests.get(f'{baseURL}/models')
     if results.status_code != 200:
         return(f'API endpoint returned status code: {results.status_code} check auth or malformed baseURL')
-    model_cards = []
+    model_data = []
     for item in results.json()["data"]:
        models = {"model": item["id"], "capabilities": item["architecture"]["input_modalities"], "context": item.get("context_length", 0)}
-       model_cards.append(models)
-    return model_cards
+       model_data.append(models)
+    return model_data
 
 
 
