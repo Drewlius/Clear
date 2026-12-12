@@ -14,7 +14,8 @@ def chat(messages):
             completion = client.chat.completions.create(
                 messages = messages,
                 model = readConfig('Agent.Orchestrator', 'model'),
-                tools = tooling()
+                tools = tooling(),
+                timeout = 60
             )
             return completion.choices[0].message
         
