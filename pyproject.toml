@@ -1,7 +1,7 @@
 [project]
-name = "clear"
+name = "Clear"
 version = "0.1.0"
-description = "Clear agent harness, with restrictive agent permissions."
+description = "A clear agent harness, with restrictive agent permissions."
 readme = "README.md"
 authors = [
     { name = "Drewlius", email = "hello@drewdev.link" }
