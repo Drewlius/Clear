@@ -39,14 +39,21 @@ uv run python -m clear   # first run asks for model/provider/baseURL/apiKey, wri
 ## Layout
 
 ```
-src/clear/
-  install.sh           automated install script, checks for dependencies, then starts clear.
-  __main__.py          entry point: checks for config.ini writes if missing, start the loop
-  agentloop.py         chat loop + tool-call rounds
-  config.py            read/write config.ini
-  providers/openai.py  the one provider adapter for now more to come
-  tools/schema.py      available tools for the agent
-  tools/toolCall.py    runs tool calls, returns the result
+src/
+ install.sh            |automated install script.
+ clear/
+  __main__.py          |entry point: checks for config.ini writes if missing, start the loop.
+ utils/
+  getmodels.py
+  agentloop.py         |chat loop + tool-call rounds
+  config.py            |read/write config.
+  providers/
+   openai.py           |openai compatible adapter v1/chatcompletions.
+ tools/
+   schema.py           |available tools for the agent.
+   toolCall.py         |runs tool calls, returns the result.
+ agents/
+   createagent.py      |creates new agents for the orchestrator.
 ```
 
 ## License
