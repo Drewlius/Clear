@@ -13,10 +13,12 @@ FORCED_FLAGS = {
     }
 
 def toolCall(command, arguments, AGENT="Orchestrator"):
+    if isinstance(arguments, dict):
+        arguments = json.dumps(arguments)
     try:
         agent_dir = Path(f"~/.clear/agents/{AGENT}").expanduser()
-        argv = ["bash", str(SANDBOX), str(agent_dir)] + command.split() + FORCED_FLAGS.get(command, []) + list(filter(None, json.loads(arguments).get("arguments") or []))
-        result = subprocess.run(argv, env=env, capture_output=True, text=True, timeout=15)
+        argv = ["bash", str(SANDBOX), str(agent_dir)] + command.split() + FORCED_FLAGS.get(command, []) + (json.loads(v) if (v := json.loads(arguments).get("arguments","")).strip().startswith("[") else v.split()) or []
+        result = subprocess.run(argv, env=env, capture_output=True, text=True, timeout=15, stdin=subprocess.DEVNULL)
         return result.stdout or result.stderr
     except subprocess.TimeoutExpired:
         return(f'Error: {command} with arguments {arguments} timed out.')
@@ -34,7 +36,7 @@ def toolMessage(reply):
                     "type": "function", 
                     "function": {
                         "name": c.function.name,
-                        "arguments": c.function.arguments
+                        "properties": c.function.arguments
                     }
                 }
                 for c in reply.tool_calls

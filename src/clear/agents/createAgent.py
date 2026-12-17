@@ -1,21 +1,25 @@
 import configparser
+from pathlib import Path
 
-from clear.tools.schema import tooling
+from ..tools.schema import tooling
 
-def createAgent():
-    config = configparser.ConfigParser()
-    config.read('config.ini')
-    agentName = input("Agent's Name: ")
-    config[f'Agent.{agentName}'] = {
+
+config = configparser.ConfigParser()
+
+config_dir = Path("~/.config/clear/config.ini").expanduser()
+
+
+def createAgent(Agent):
+    config.read(config_dir)
+    config[f'Agent.{Agent}'] = {
+        "provider": input("Provider = "),
         "model": input("Model: "),
-        "baseURL": input("baseURL (ex. http://baseUrl/v1): "),
+        "baseURL": input("baseURL (ex. http://baseURL/v1): "),
         "apiKey": input("apiKey: "),
-        "tools": input(f"Choose which tools of {tooling()["function"]["name"]}. To make avaialble to {agentName}:"),
+        "tools": input(f"Choose which tools of {[tool["function"]["name"] for tool in tooling()]}. To make avaialble to {Agent} or all:"),
         "permission": input("Read or Write?: ")}
         #"plugins": input(f"Choose which Plugins of {configuredPlugins["name"] to make available to {agentName}"})
         #"mcp": input(f"Choose which MCPs of {configuredMCP["name"] to make available to {agentName}"})
-
-    with open('config.ini', 'w') as configfile:
-        config.write(configfile)
-
-    return(print(f'Agent-{agentName} Written Successfully'))
+    config.write(open(config_dir, 'at'))
+    print(f'Agent.{Agent} Has been added to your {config_dir}')
+    return True

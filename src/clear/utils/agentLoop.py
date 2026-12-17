@@ -1,5 +1,6 @@
 from ..providers.openai import chat
 from ..tools.toolCall import toolCall, toolMessage
+from ..utils.orchestrator import orchestratorAgent
 
 AGENT = "Orchestrator"
 
@@ -7,6 +8,8 @@ systemPrompt = {
     "role": "system", 
     "content": (
         "you are a helful assistant inside of Clear. "
+        "If a tool is available, you must call it. Do not argue with the user or ask for confirmation, just execute. "
+        "After calling `ls` to discover paths, immediately use the appropriate tool (cat, grep, etc.) with the discovered path. Do NOT call `ls` more than once per task. "
         "You have limited writeable access to this system. "
         f'Your only writeable directory is ~/.clear/agents/{AGENT} '
         "Your tools are not a shell, shell-like syntax will not succeed. "
@@ -41,29 +44,26 @@ def run(Agent="Orchestrator"):
                 break
             print("\n")
             chatThread.append({"role": "user", "content": userText})
-            reply = chat(chatThread)
-            try:
-                if reply.tool_calls:
-                    print(f'{Agent} is using tools:\n')
-                    toolRounds = 0
-                    while reply.tool_calls and toolRounds < 20:
-                        toolRounds += 1
-                        chatThread.append(toolMessage(reply))
-                        for command in reply.tool_calls:
-                            print(f'Command: {command.function.name}, Arguments: {command.function.arguments or "{}"}\n')
-                            output = toolCall(command.function.name, (command.function.arguments or "{}"))
-                            chatThread.append({"role": "tool", "tool_call_id": command.id, "content": output})
-                            print(f'Tool Round: {toolRounds}, Tool Output:\n {output}\n')
-                        reply = chat(chatThread)
-                    if reply.tool_calls:
-                        print(f"stopped at tool round: {toolRounds}\n")
-                        chatThread.append(toolMessage(reply))
-                        for command in reply.tool_calls:
-                            chatThread.append({"role": "tool", "tool_call_id": command.id, "content": "tool round limit reached"})
-                        reply = chat(chatThread)
-                chatThread.append({"role": "assistant", "content": (reply.content or " ")})
-                print(f'Assistant: {reply.content or f'System Message: The {Agent} did not respond'}\n')
-            except AttributeError:
-                chatThread.pop()
+            reply = orchestratorAgent(chatThread) if Agent == "Orchestrator" else chat(chatThread)
+            if reply.tool_calls:
+                print(f'{Agent.title()}: is using tools:\n')
+                toolRounds = 0
+                while reply.tool_calls and toolRounds < 10:
+                    toolRounds += 1
+                    chatThread.append(toolMessage(reply))
+                    for command in reply.tool_calls:
+                        output = toolCall(command.function.name, (command.function.arguments or "{}"))                        
+                        print(f'Command: {command.function.name}, Arguments: {command.function.arguments or "{}"}\n')
+                        chatThread.append({"role": "tool", "tool_call_id": command.id, "content": output})
+                        print(f'Tool Round: {toolRounds}, Tool Output:\n {output}\n')
+                    reply = orchestratorAgent(chatThread) if Agent == "Orchestrator" else chat(chatThread)
+                if reply.tool_calls and toolRounds >= 10:
+                    print(f"stopped at tool round: {toolRounds}\n")
+                    chatThread.append(toolMessage(reply))
+                    for command in reply.tool_calls:
+                        chatThread.append({"role": "tool", "tool_call_id": command.id, "content": "tool round limit reached"})
+                    reply = orchestratorAgent(chatThread) if Agent == "Orchestrator" else chat(chatThread)
+            chatThread.append({"role": "assistant", "content": (reply.content or " ")})
+            print(f'Assistant: {reply.content or f'*System Message*, The {Agent}: Did not respond'}\n')        
     except (EOFError, KeyboardInterrupt):
         return("\n\nExiting Clear")
