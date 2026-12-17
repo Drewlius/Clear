@@ -1,7 +1,7 @@
 import uuid
 import warnings, logging, os
 
-from clear.tools.schema import tooling
+from clear.tools.schema import tooling, agent_as_tools
 
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -27,27 +27,20 @@ model = AutoModelForCausalLM.from_pretrained(
 
 def orchestratorAgent(chatThread):
 
-    text = str(tokenizer.apply_chat_template(
+    inputs = tokenizer.apply_chat_template(
         chatThread,
         add_generation_prompt=True,
         enable_thinking=True,
         preserve_thinking=True,
-        tools=tooling(),
+        tools=tooling(agent_as_tools),
         tool_call_format="xml",
-    ))
-
-    if isinstance(text, list):
-        text = "".join(text)
-    
-    inputs = tokenizer(
-        text, 
         return_tensors="pt"
     ).to(model.device)
-
+    
     output_ids = model.generate(
         inputs["input_ids"],
         attention_mask=inputs["attention_mask"],
-        max_new_tokens=65536,
+        max_new_tokens=512,
         temperature=1.0,
         top_p=0.95,
         top_k=20

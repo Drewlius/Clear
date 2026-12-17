@@ -1,4 +1,4 @@
-tool_schema = [
+tools = [
     {
         "type": "function",
         "function": {
@@ -142,10 +142,124 @@ tool_schema = [
         }
     }
 ]
+agent_as_tools = [
+    {
+        "type": "function",
+        "function": {
+            "name": "coder",
+            "description": "Write, edit, or review code. Use when the user asks to create, modify, debug, or explain code.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "The coding task description and any file paths or language context."}
+                },
+                "required": ["arguments"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "image_maker",
+            "description": "Generate or edit an image. Use when the user asks to create, modify, or describe a visual.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "Image description or edit instructions."}
+                },
+                "required": ["arguments"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "audio_maker",
+            "description": "Generate audio, music, or speech. Use when the user asks to create sound, a voiceover, or a song.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "Audio description, lyrics, or instructions."}
+                },
+                "required": ["arguments"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "researcher",
+            "description": "Look up information, summarize sources, or answer factual questions. Use when the user needs research or a fact-checked answer.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "The question or research topic."}
+                },
+                "required": ["arguments"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "writer",
+            "description": "Write or edit prose: articles, emails, stories, documentation. Use when the user asks for written content.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "What to write, tone, and any constraints."}
+                },
+                "required": ["arguments"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "planner",
+            "description": "Break a complex task into steps, create a project plan, or prioritize work. Use when the user asks for a plan or roadmap.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "The goal or project to plan."}
+                },
+                "required": ["arguments"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "reviewer",
+            "description": "Critique, fact-check, or give feedback on existing work. Use when the user asks to review, grade, or improve something.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "The content to review and what to focus on."}
+                },
+                "required": ["arguments"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "translator",
+            "description": "Translate text between languages. Use when the user asks to translate or localize content.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "arguments": {"type": "array", "items": {"type": "string"}, "description": "Source language, target language, and the text."}
+                },
+                "required": ["arguments"]
+            }
+        }
+    }
+]
 
-def tooling():
+def tooling(schema):
     try:
-        return tool_schema
+        return schema
     except SyntaxError as e:
         print(f'Tool Error: {e}, check configured tools.')
         return([{"type": "function", "function": {"name": "None", "description": "No tools available", "parameters": {"type": "object", "properties": {"arguments": {"type": "array", "items": {"type": "string"}, "description": "No tools available."}}}}}])

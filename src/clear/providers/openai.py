@@ -1,7 +1,8 @@
 import openai
 
+from clear.tools.schema import tooling, tools
+
 from ..utils.config import readConfig, setConfig
-from ..tools.schema import tooling
 from ..utils.getmodels import getModels
 
 def chat(messages):
@@ -14,7 +15,7 @@ def chat(messages):
             completion = client.chat.completions.create(
                 messages = messages,
                 model = readConfig('Agent.Orchestrator', 'model'),
-                tools = tooling(),
+                tools = tooling(tools),
                 timeout = 60
             )
             return completion.choices[0].message

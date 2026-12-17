@@ -7,7 +7,13 @@ authors = [
     { name = "Drewlius", email = "hello@drewdev.link" }
 ]
 requires-python = ">=3.14"
-dependencies = ["openai", "requests"]
+dependencies = [
+    "accelerate>=1.16.0",
+    "openai",
+    "requests",
+    "torch>=2.15.0",
+    "transformers>=5.27.1",
+]
 
 [project.scripts]
 clear = "clear:main"
