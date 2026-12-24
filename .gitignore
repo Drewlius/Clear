@@ -12,4 +12,6 @@ docs/
 
 # Local machine config
 .vscode/
+orchestrator-sft-v2/
+Clear Orchestrator Training.json
 
