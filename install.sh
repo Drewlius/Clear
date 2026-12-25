@@ -19,7 +19,7 @@ Arch Linux:
 EOF
 }
 
-for command in python uv; do
+for command in python uv hf; do
   command -v "$command" >/dev/null || { printf 'Missing package: %s\n' "$command" >&2; print_system_help; exit 1; }
   done
 

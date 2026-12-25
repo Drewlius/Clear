@@ -3,7 +3,8 @@
 
 [![wakatime](https://wakatime.com/badge/github/Drewlius/Clear.svg)](https://wakatime.com/badge/github/Drewlius/Clear)
  
-**<div align=center>A minimal agent harness. 3 hots and a cot. No more no less</div>**
+**<div align=center>A minimal agent harness. 3 hots, a cot, and manual labor. No more no less</div>**
+<div align=center>CLEAR is not trying to make agents trustworthy. CLEAR is making trust unnecessary</div>
 
 - A work in progress
 
