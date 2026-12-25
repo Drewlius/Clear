@@ -1,22 +1,21 @@
 import configparser
+
 from pathlib import Path
 
-from clear.agents.createAgent import createAgent
 
 config = configparser.ConfigParser()
 config_dir = Path("~/.config/clear/config.ini").expanduser()
 
 
-def createConfig(section='Agent.Orchestrator'):
+def createConfig(section):
     open(config_dir, "x")
-    print(f'Warning, Config file already exists at {config_dir}')
-    print(f'Did you want to: (C)ancel and do nothing?, (L)earn about the config options? (E)rase your config and start over? (A)dd a new agent, or (R)eset the CLEAR app??')
-    answer = input('Type your answer C/L/E/A/R = ')
+    print(f'Did you want to: (C)ancel and do nothing?, (L)earn about the config options? (E)rase your config and start over? (A)dd a new agent?, or (R)eset the CLEAR app?')
+    answer = input('Type your answer C/L/E/A/R: ').upper()
     if answer.startswith('C'):
-        return True
+        pass
     if answer.startswith('L'):
         print('Work in progress')
-        return True
+        pass
     if answer.startswith('E'):
         config[section] = {
             "provider": input("Provider: "),
@@ -24,41 +23,101 @@ def createConfig(section='Agent.Orchestrator'):
             "baseURL": input("baseURL (example: http://baseURL/v1): "),
             "apiKey": input("apiKey: ")
         }
-        config.write(open(config_dir, 'wt'))
+        writeConfig(config)
         try: 
-            readConfig(section, "model")
-            print(f'Config written successfully')
-            return(True)
+            if getValue(section, "model"):
+                print(f'Config written successfully\n')
+                return(True)
+            else:
+                print(f'Config Not Written properly')
+                return(False)
         except Exception as e:
             print(e)
-            print('something went wrong please try again')
+            print('something went wrong please try again\n')
             createConfig(section)
     if answer.startswith('A'):
-        Agent = input("Agents Name? =")
+        Agent = input("Agents Name?:  ")
+        from clear.agents.createagent import createAgent
         try:
             createAgent(Agent)
-            return(True)
+            if getValue(Agent, "model"):
+                print(f'{Agent} Successfully Configured and Verified')
+                return(True)
+            else:
+                print(f'{Agent} was not confiugred successfully.')
+                return(False)
         except Exception as e:
             print(e)
             print('Something Went Wrong please try again')
-            createConfig(section)
+            createAgent(Agent)
     if answer.startswith('R'):
         print('Work in progress')
-        return(False)
+        pass
     else:
         print('No file was written to.')
-        return(False)
-    
+        pass
 
-def setConfig(section="Agent.Orchestrator", option='apiKey', value='null'):
-    config.read(config_dir)
-    config.set(section, option, value)
-    config.write(open(config_dir, 'wt'))
-    return(print(f'{section} updated {option} with {value}'))
+def readConfig():
+    try:
+        config.read(config_dir)
+        return config
+    except configparser.DuplicateSectionError as e:
+        print(f'Error: {e}.\n Config had duplicated entries, the oldest entry was preserved.')
+        folded_config = configparser.ConfigParser(strict=False)
+        folded_config.read(config_dir)
+        writeConfig(folded_config)
+        return folded_config
         
-def readConfig(section, option):
-    config.read(config_dir)
-    return(config.get(section, option))
+def setConfig(section, option, value):
+    config = readConfig()
+    try:
+        if not getSection(section):
+            addSection(section)
+        config.set(section, option, value)
+        writeConfig(config)
+        if getValue(section, option):
+            print(f'{section} updated {option} with {value}')
+            return(True)
+    except Exception as e:
+        print(f'Error: {e}.\nConfig Not Updated')
+        return(False)
+        
+def getValue(section, option):
+    config = readConfig()
+    try:
+        return(config.get(section, option))
+    except Exception as e:
+        print(f'Error: {e}.\nFailed to get {option}'"'s"' Value from Config section: {section}')
+        return(False)
+
+def getSection(section):
+    config = readConfig()
+    return(config.has_section(section))
+
+def addSection(section):
+    config = readConfig()
+    try:
+        config.add_section(section)
+        writeConfig(config)
+        print(f'Section {section} added to config')
+        return(True)
+    except configparser.DuplicateSectionError() as e:
+        print(f'Error: {e}\nSection {section} already exists')
+        return(False)
+
+def writeConfig(config_object):
+    return(config_object.write(open(config_dir, 'w')))
+
+def removeSection(section):
+    config = readConfig()
+    try:
+        config.remove_section(section)
+        writeConfig(config)
+        print(f'{section} Was Removed Successfully')
+        return(True)
+    except Exception as e:
+        print(f'Eroor: {e}.\nConfig Section {section} was not removed.')
+        return(False)
 
 if __name__ == '__main__':
     createConfig()

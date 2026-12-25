@@ -13,8 +13,8 @@ def getModels(baseURL):
 
 
 
-        
-    
+
+
 if __name__ == "__main__":
     from .config import readConfig
     print(getModels(readConfig("Agent.Orchstrator", "baseURL")))
