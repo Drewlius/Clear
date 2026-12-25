@@ -142,6 +142,7 @@ tools = [
         }
     }
 ]
+
 agent_as_tools = [
     {
         "type": "function",
@@ -262,4 +263,4 @@ def tooling(schema):
         return schema
     except SyntaxError as e:
         print(f'Tool Error: {e}, check configured tools.')
-        return([{"type": "function", "function": {"name": "None", "description": "No tools available", "parameters": {"type": "object", "properties": {"arguments": {"type": "array", "items": {"type": "string"}, "description": "No tools available."}}}}}])
+        return([{"type": "function", "function": {"name": "null", "description": "No tools available", "parameters": {"type": "object", "properties": {"arguments": {"type": "array", "items": {"type": "string"}, "description": "No tools available."}}}}}])
