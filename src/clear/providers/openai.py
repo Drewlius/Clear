@@ -11,33 +11,33 @@ def chat(messages, Agent):
     while True:
         try:
             client = openai.OpenAI(
-                api_key = getValue(f'Agent.{Agent}', 'apiKey'),
-                base_url = getValue(f'Agent.{Agent}', 'baseURL')
+                api_key = getValue(f'Agent.{Agent}', 'apikey'),
+                base_url = getValue(f'Agent.{Agent}', 'baseurl')
             )
             
             completion = client.chat.completions.create(
-                messages = messages,
                 model = getValue(f'Agent.{Agent}', 'model'),
+                messages = messages,
                 tools = tooling(tools),
                 timeout = 60
             )
-            return completion.choices[0].message
-            
-        except (openai.BadRequestError, openai.OpenAIError) as e:
+            return(completion.choices[0].message)
+        except openai.BadRequestError as e:
             print(f'Bad Request Error: {e}\n')
-            print(f'Do you need to update the {Agent} baseURL, apiKey, model, or all?')
-            print("for every option enter: bam\n")
-            answer = input(f'(b)aseURL, (a)piKey, (m)odel; /b/a/m/: ')
+            print(f'Do you need to update the {Agent} baseurl, apikey, model, or all?')
+            print("for all enter: bam\n")
+            answer = input(f'(b)aseurl, (a)pikey, (m)odel; /b/a/m/: ')
             if "b" in answer:
-                setConfig(f"Agent.{Agent}", "baseURL", (input("\nbaseURL: ")))
+                setConfig(f"Agent.{Agent}", "baseurl", (input("\nbaseurl: ")))
             if "a" in answer:
-                setConfig(f"Agent.{Agent}", "apiKey", (input("\napiKey: ")))
+                setConfig(f"Agent.{Agent}", "apikey", (input("\napikey: ")))
             if "m" in answer:
-                print(f'Choose a different model from the available models:\n {str([{modelID['model'] for modelID in getModels(getValue('Agent.Orchestrator', 'baseURL'))}])}')
-                setConfig(f"Agent.{Agent}", "model", (input("\nModel: ")))
-
-        except NoSectionError as e:
-            print(f'Error:{e}.\nNo Config for {Agent}.')
+                print(f'Choose a different model from the available models:\n {str([{modelID['model'] for modelID in getModels(getValue(f'Agent.{Agent}', 'baseurl'))}])}')
+                setConfig(f"Agent.{Agent}", "model", (input("\nmodel: ")))
+        except NoSectionError as e2:
+            print(f'Error:{e2}.\nNo Config for {Agent}.')
             from ..agents.createagent import createAgent
             createAgent(Agent)
-            
+        except openai.AuthenticationError as e3:
+            print(f'Error: {e3}, Check api key is exactly as ecpected by the serving platform. Unsloth mus either be explicitly not sent at all or set to `not-needed` exactly')
+            setConfig(f"Agent.{Agent}", "apikey", input("\napikey: "))
