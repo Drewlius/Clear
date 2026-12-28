@@ -62,7 +62,7 @@ def readConfig():
         config.read(config_dir)
         return config
     except configparser.DuplicateSectionError as e:
-        print(f'Error: {e}.\n Config had duplicated entries, the oldest entry was preserved.')
+        print(f'Error: {e}.\n Config had duplicated sections, the oldest entry was preserved.')
         folded_config = configparser.ConfigParser(strict=False)
         folded_config.read(config_dir)
         writeConfig(folded_config)

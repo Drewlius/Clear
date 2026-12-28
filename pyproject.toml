@@ -1,6 +1,6 @@
 [project]
 name = "Clear"
-version = "0.1.0"
+version = "0.1.1"
 description = "A clear agent harness, with restrictive agent permissions."
 readme = "README.md"
 authors = [
