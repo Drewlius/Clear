@@ -1,5 +1,6 @@
-import uuid
-import warnings, logging, os
+import warnings, logging, os, uuid
+
+from pathlib import Path
 
 from clear.tools.schema import tooling, agent_as_tools
 
@@ -11,7 +12,7 @@ os.environ["TRITON_DEFAULT_FP_FUSION"] = "1"
 warnings.filterwarnings("ignore", module="transformers")
 warnings.filterwarnings("ignore", module="triton")
 
-model_id = "/home/slippy/Projects/Clear/orchestrator-sft-v2/final"
+model_id = Path("~/.local/share/clear/orchestrator-sft-v2/final").expanduser()
 
 tokenizer = AutoTokenizer.from_pretrained(
     model_id,
